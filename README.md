@@ -44,3 +44,39 @@ Cookie (`Set-Cookie`): Oturum açma gibi durumlarda sunucunun istemciyi hatırla
 
 Body (Gövde): Sunucunun döndürdüğü asıl içeriktir. Bu yanıttaki JSON verisi, `httpbin.org/get` adresinin özelliği gereği gönderdiğimiz `headers`, `method`, `url` bilgilerini ve dış IP adresimizi (`origin`) geri yansıtır.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&#x20;Salt neden gerekli?
+
+Aynı şifreyi kullanan iki kullanıcının hash çıktılarının aynı olmaması için her kullanıcıya özel rastgele bir değer (salt) eklenir. Bu sayede saldırganların önceden hazırlanmış tablo (rainbow table) saldırılarıyla şifreleri topluca çözmesi engellenir.
+
+
+
+&#x20;Hash neden tersine çevrilemez?
+
+Hash fonksiyonları tek yönlü matematiksel işlemlerdir; girdi verisini sabit uzunlukta karmaşık bir özete dönüştürür ve bu süreçte bilgi kaybı yaşanır. Bu yüzden hash çıktısından orijinal şifreyi geri hesaplamak pratik olarak mümkün değildir.
+
+
+
+&#x20;HttpOnly neyi engeller?
+
+HttpOnly flag'i, cookie'ye tarayıcıdaki JavaScript kodlarının (document.cookie) erişmesini engeller. Böylece bir XSS (Cross-Site Scripting) saldırısı durumunda saldırganın kullanıcının session cookie'sini çalmasının önüne geçilir.
+
+
+
